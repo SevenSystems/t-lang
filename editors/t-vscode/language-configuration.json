@@ -1,0 +1,82 @@
+{
+	"comments": {
+		"lineComment": "<>",
+		"blockComment": [
+			"<<",
+			">>"
+		]
+	},
+	"brackets": [
+		[
+			"{",
+			"}"
+		],
+		[
+			"[",
+			"]"
+		],
+		[
+			"(",
+			")"
+		]
+	],
+	"autoClosingPairs": [
+		{
+			"open": "{",
+			"close": "}"
+		},
+		{
+			"open": "[",
+			"close": "]"
+		},
+		{
+			"open": "(",
+			"close": ")"
+		},
+		{
+			"open": "\"",
+			"close": "\"",
+			"notIn": [
+				"string"
+			]
+		},
+		{
+			"open": "'",
+			"close": "'",
+			"notIn": [
+				"string",
+				"comment"
+			]
+		}
+	],
+	"surroundingPairs": [
+		[
+			"{",
+			"}"
+		],
+		[
+			"[",
+			"]"
+		],
+		[
+			"(",
+			")"
+		],
+		[
+			"\"",
+			"\""
+		],
+		[
+			"'",
+			"'"
+		]
+	],
+	"indentationRules": {
+		"increaseIndentPattern": "^\\s*(module\\b.*|.*(->|~>)\\s*(<>.*)?|(if|else|each|while|loop|switch|when|do|with|try|catch)\\b(?!.*\\bthen\\b).*|.*[\\[{(]\\s*(<>.*)?)$",
+		"decreaseIndentPattern": "^\\s*([\\]})]|else\\b|catch\\b)"
+	},
+	"folding": {
+		"offSide": true
+	},
+	"wordPattern": "[#@!]{0,2}[A-Za-z_$äöüÄÖÜß][\\w$äöüÄÖÜß]*|-?\\d+(\\.\\d+)?"
+}

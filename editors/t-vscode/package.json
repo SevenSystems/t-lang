@@ -1,0 +1,36 @@
+{
+	"name": "t-language",
+	"displayName": "T Language",
+	"description": "Syntax highlighting for T, the compile-to-JavaScript language",
+	"version": "1.0.0",
+	"publisher": "t-lang",
+	"license": "MIT",
+	"homepage": "https://t-lang.dev",
+	"engines": { "vscode": "^1.60.0" },
+	"categories": ["Programming Languages"],
+	"keywords": ["T", "t-lang", "compile-to-js", "coffeescript"],
+	"contributes": {
+		"languages": [
+			{
+				"id": "t",
+				"aliases": ["T", "t"],
+				"extensions": [".t"],
+				"configuration": "./language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "t",
+				"scopeName": "source.t",
+				"path": "./syntaxes/t.tmLanguage.json"
+			}
+		],
+		"configurationDefaults": {
+			"[t]": {
+				"editor.insertSpaces": false,
+				"editor.detectIndentation": false,
+				"editor.tabSize": 4
+			}
+		}
+	}
+}
