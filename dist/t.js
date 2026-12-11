@@ -1805,7 +1805,7 @@
 			// forward declarations (used by closures defined before them)
 			let $isDeclaration, $finalizeReturn;
 
-			////// functions ///////
+			////// functions //////
 
 			// output indent changes by indentChange
 			// > 0: FROM NEXT LINE, < 0: ON SAME LINE ALREADY
@@ -3678,7 +3678,7 @@ var afterInlineComment = null
 				$tokenIndex -= 1;
 			}
 
-			/////// end functions ///////
+			////// end functions //////
 
 			$enterContext({ __proto__: null, type: 'global', autoclose: true, inputIndent: -1 });
 

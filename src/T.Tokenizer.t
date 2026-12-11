@@ -62,9 +62,9 @@ module T.Tokenizer
 				#skipChars -: 1
 				skip
 
-			<>// leaves
-			<>// has to be 'if' because multiple contexts can be left at once
-			<>// have to be in the order in which they can be left
+			<><> leaves
+			<><> has to be 'if' because multiple contexts can be left at once
+			<><> have to be in the order in which they can be left
 			
 			<> leave newline?
 			if @context[0].type = 'newline' & #char != "\t"
@@ -222,7 +222,7 @@ module T.Tokenizer
 			if #skipChars > 0
 				skip
 
-			<>// enters
+			<><> enters
 		
 			switch
 
@@ -277,7 +277,7 @@ module T.Tokenizer
 			if #skipChars > 0
 				skip
 
-			<>// handle current state
+			<><> handle current state
 			
 			switch
 			

@@ -22,7 +22,7 @@ module T.Parser
 		<> forward declarations (used by closures defined before them)
 		#isDeclaration, #finalizeReturn
 		
-		<>//// functions ///////
+		<><><> functions <><><>
 	
 		<> output indent changes by indentChange
 		<> > 0: FROM NEXT LINE, < 0: ON SAME LINE ALREADY
@@ -960,7 +960,7 @@ module T.Parser
 				)
 					#checkEnd()
 
-			<>// leave autoclose contexts?
+			<><> leave autoclose contexts?
 			
 			if #token.type = 'newline'
 				
@@ -1120,7 +1120,7 @@ module T.Parser
 				if #lastToken.type != 'comma' & #lastToken.value != '[' & #lastRealToken.type not in ['newline', 'comma'] & #lastRealToken.value != '['
 					#output(',')
 				
-			<>// enter 'then' block (if)?
+			<><> enter 'then' block (if)?
 			
 			if @context[0].type = 'if condition'
 			
@@ -1141,7 +1141,7 @@ module T.Parser
 				if not @leftContext.expression
 					#beginBlock()
 				
-			<>// enter 'then' block (switch)?
+			<><> enter 'then' block (switch)?
 			
 			if @context[0].type = 'when' & @context[1].type = 'switch'
 			
@@ -1160,7 +1160,7 @@ module T.Parser
 				if #isBlock
 					#beginBlock()
 				
-			<>// enter 'while' body?
+			<><> enter 'while' body?
 			
 			if @context[0].type = 'while subject'
 			
@@ -1174,7 +1174,7 @@ module T.Parser
 				)
 				#beginBlock()
 				
-			<>// enter 'catch' body?
+			<><> enter 'catch' body?
 			
 			if @context[0].type = 'catch subject'
 			
@@ -1189,7 +1189,7 @@ module T.Parser
 				)
 				#beginBlock()
 				
-			<>// enter implicit object?
+			<><> enter implicit object?
 
 			<> find next code token
 			#nextIndent: #token.indent
@@ -1400,7 +1400,7 @@ module T.Parser
 		
 			#tokenIndex -: 1
 
-		<>///// end functions ///////
+		<><><> end functions <><><>
 
 		#enterContext({ type: 'global', autoclose: yes, inputIndent: -1 })
 
