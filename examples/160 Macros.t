@@ -23,50 +23,50 @@ macro !clamp(v, min, max):
 
 module Macros
 
-	@limits: ->
+@limits: ->
 
-		#volume: 1.7
+	#volume: 1.7
 
-		!clamp(#volume, 0, 1) <> expands to the whole `if` block, assigning to #volume directly
-		alert("Volume: <<#volume>>") <> 1
+	!clamp(#volume, 0, 1) <> expands to the whole `if` block, assigning to #volume directly
+	alert("Volume: <<#volume>>") <> 1
 
-		#count: -3
+	#count: -3
 
-		<> Omitted arguments become `undefined`. Here, there's no maximum (`#count > undefined` is always false).
-		!clamp(#count, 0)
-		alert("Count: <<#count>>") <> 0
-
-
-	@brackets: ->
-
-		alert(!square(1 + 2)) <> 9: ((1 + 2) * (1 + 2))
-		alert(!badSquare(1 + 2)) <> 5: 1 + 2 * 1 + 2
-		alert(10 / !square(5)) <> 0.4, thanks to the outer brackets in the definition
+	<> Omitted arguments become `undefined`. Here, there's no maximum (`#count > undefined` is always false).
+	!clamp(#count, 0)
+	alert("Count: <<#count>>") <> 0
 
 
-	<> Macros inherit whatever scope exists at the call site. This can be very handy for small, repetitive helpers.
-	@readBytes: (#bytes) ->
+@brackets: ->
 
-		#pos: 0
-
-		<> uses #pos from @readBytes, returns the current byte and advances
-		macro !nextByte: #bytes[(#pos +: 1) - 1]
-
-		#a: !nextByte
-		#b: !nextByte
-
-		alert("<<#a>>, <<#b>>, now at <<#pos>>") <> '10, 20, now at 2'
+	alert(!square(1 + 2)) <> 9: ((1 + 2) * (1 + 2))
+	alert(!badSquare(1 + 2)) <> 5: 1 + 2 * 1 + 2
+	alert(10 / !square(5)) <> 0.4, thanks to the outer brackets in the definition
 
 
-	@timing: ->
+<> Macros inherit whatever scope exists at the call site. This can be very handy for small, repetitive helpers.
+@readBytes: (#bytes) ->
 
-		#start: !now
-		alert("Took <<!now - #start>> ms")
+	#pos: 0
+
+	<> uses #pos from @readBytes, returns the current byte and advances
+	macro !nextByte: #bytes[(#pos +: 1) - 1]
+
+	#a: !nextByte
+	#b: !nextByte
+
+	alert("<<#a>>, <<#b>>, now at <<#pos>>") <> '10, 20, now at 2'
 
 
-	do @init: ->
+@timing: ->
 
-		@limits()
-		@brackets()
-		@readBytes([10, 20, 30])
-		@timing()
+	#start: !now
+	alert("Took <<!now - #start>> ms")
+
+
+do @init: ->
+
+	@limits()
+	@brackets()
+	@readBytes([10, 20, 30])
+	@timing()

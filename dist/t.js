@@ -1,12 +1,20 @@
 // T compiler (https://t-lang.dev) - MIT license, see LICENSE.txt
-// Built 2026-12-11 from T.js, T.Tokenizer.js, T.Parser.js, T.Macros.js
+// Built 2026-12-12 from T.js, T.Tokenizer.js, T.Parser.js, T.Macros.js
 'use strict';
 
 (function() {
 	globalThis.T = Object.seal({
+		Tokenizer: undefined, Macros: undefined, Parser: undefined,
 
-		// runtime state (modules are sealed, so these need declaring); @Debug is set by the debug runner, @Tests by its eval of Tests.t, @tokens by the Tokenizer
-		tokens: undefined, files: undefined, path: undefined, Debug: undefined, Tests: undefined, Tokenizer: undefined, startTime: undefined, globals: undefined, warnings: undefined, needStaticVars: undefined, needRefVar: undefined, Macros: undefined, Parser: undefined, js: undefined,
+
+		Debug : undefined,
+		// set by the debug runner
+		Tests : undefined,
+		// set by its eval of Tests.t
+		tokens : undefined,
+		// set by the Tokenizer
+
+		files: undefined, path: undefined, startTime: undefined, globals: undefined, warnings: undefined, needStaticVars: undefined, needRefVar: undefined, js: undefined,
 
 
 		config: {
@@ -415,7 +423,6 @@
 
 	globalThis.T.Tokenizer = Object.seal({
 
-		// runtime state (modules are sealed, so these need declaring)
 		context: undefined, pos: undefined, row: undefined, col: undefined, input: undefined,
 
 
@@ -1387,7 +1394,9 @@
 						if ($isNot) {
 
 							T.tokens.splice($tokenIndex-2, 2);
-							$tokenIndex -= 2;
+							/*
+? In then: 'each' variable '#tokenIndex' modified ?
+*/$tokenIndex -= 2;
 
 							$notTokensLeft.push(
 								{ __proto__: null, type: 'bracket', value: '(', side: 'open' },
@@ -1783,7 +1792,6 @@
 
 	globalThis.T.Parser = Object.seal({
 
-		// runtime state (modules are sealed, so these need declaring)
 		context: undefined, id: undefined, outputTokensBuffer: undefined, outputTokensBufferCopy: undefined, leftContext: undefined, token: undefined, tokenIndex: undefined,
 
 
@@ -1800,10 +1808,8 @@
 			T.Parser.id = 0;
 
 			let $token =     null; let $lastToken = $token, $nextToken = $token, $lastRealToken = $token, $nextRealToken = $token;
-			let $tokenIndex = 0;
-
-			// forward declarations (used by closures defined before them)
 			let $isDeclaration, $finalizeReturn;
+			let $tokenIndex = 0;
 
 			////// functions //////
 
@@ -2327,15 +2333,6 @@
 
 										break;
 										case 'module': {
-
-											// doesn't make much sense, as module stuff will often exclusively be used by other modules
-											/*
-
-										each @context[0].keys as name:info
-											if not info.used
-												T.warning("Unused module key '@#{name}'")
-										
-*/
 
 											const each9 = T.Parser.context[0].keys;
 											for (let $name in each9) {
@@ -3144,22 +3141,6 @@
 
 			let $handleNewline = function() {
 
-				// Mad hack: If we encounter a newline AFTER an inline comment, we have to make sure that whatever we generate here is NOT "disabled" by the comment! So, remove the comment and pop it back in after!
-				/*
-var afterInlineComment = null
-			var afterInlineCommentWasOnOwnLine = no
-		
-			if T.output[-1]?.token?.type == 'comment' & T.output[-1].token.inline
-
-				// just for cosmetics -- when popping comment back in later, put it on its own line if it already was (but only if the PREVIOUS thing wasn't ALSO an inline comment, because then it's a "block of inline comments")
-				afterInlineCommentWasOnOwnLine = (T.output[-2]?.token?.type == 'newline' & not (T.output[-3]?.token?.type == 'comment' & T.output[-3].token.inline))
-
-				afterInlineComment = T.output.pop()
-			
-*/
-
-				//
-
 				$checkEnd();
 
 				// leave 'each subject'? (for 'each' loops without 'as')
@@ -3274,7 +3255,7 @@ var afterInlineComment = null
 						case 'key': {
 
 							// key without value in module? An undefined member! tokenIndex stuff is to ensure we don't misinterpret the first newline after a 'module' statement
-							if (T.Parser.context[0].type === 'module' && ['string', 'identifier'].includes($lastToken.type) && $tokenIndex > T.Parser.context[0].tokenIndex + 1) {
+							if (T.Parser.context[0].type === 'module' && ['string', 'identifier'].includes($lastRealToken.type) && $tokenIndex > T.Parser.context[0].tokenIndex + 1) {
 
 								T.Parser.addObjectKey($lastRealToken.value);
 								$output(": undefined,\n");
@@ -3578,13 +3559,13 @@ var afterInlineComment = null
 
 						/*
 
-			if afterInlineComment?
+		if afterInlineComment?
 
-				if afterInlineCommentWasOnOwnLine
-					output('\n')
+			if afterInlineCommentWasOnOwnLine
+				output('\n')
 
-				T.output.push(afterInlineComment)
-			
+			T.output.push(afterInlineComment)
+		
 */
 					};
 				}
@@ -4374,14 +4355,19 @@ var afterInlineComment = null
 
 									// 'if x then <- y else ...': end the single-line return first, then handle 'else' as usual
 									if (T.Parser.context[0].type === 'return' && (! T.Parser.context[0].autoclose) && T.Parser.context[1].type === 'then' && ! T.Parser.context[1].autoclose) {
+
 										// the branch below pops the output of the space before 'else' -- pop it now (before async's ')'), and give it a stand-in to pop
+
 										if ($lastToken.type === 'space') {
 											T.output.pop();
 										};
+
 										$finalizeReturn();
+
 										if ($lastToken.type === 'space') {
 											$output(' ');
 										};
+
 										$leaveContext();
 									};
 
@@ -4803,8 +4789,8 @@ var afterInlineComment = null
 
 										case 'function': {
 
-											// `-> async ->`: the current function becomes the async one
-											// a standalone `async ->` (`<- async ->`, `#p: async ->`, an `else` branch) gets its own promiseOnly function context instead: marking @context[0] here flagged whatever surrounded it (the return, the else, or worse, the enclosing function, which then closed like a Promise)
+											// `-> async ->`: the current function is the async one
+											// a standalone `async ->` (`<- async ->`, `#p: async ->`, an `else` branch) gets its own promiseOnly function context instead: marking @context[0] here used to flag whatever surrounded it (the return, the else, or worse, the enclosing function, which then closed like a Promise)
 											if ($lastRealToken.type === 'function') {
 												T.Parser.context[0].isAsync = true;
 												$output('return ');
@@ -6413,7 +6399,6 @@ var afterInlineComment = null
 (function() {
 	globalThis.T.Macros = Object.seal({
 
-		// runtime state (modules are sealed, so these need declaring)
 		macros: undefined,
 
 
@@ -6579,7 +6564,7 @@ var afterInlineComment = null
 								};
 							}
 
-							// normalize indent (only up to #last: the trailing newlines stay in the stream, untouched)
+							// normalize indent (only up to #last)
 
 							let $minIndent = Infinity;
 
@@ -6604,7 +6589,7 @@ var afterInlineComment = null
 							}
 
 
-							// trailing blank lines and comments belong to the code after the definition: they stay in the token stream
+							// trailing blank lines and comments belong to the code after the definition
 							let $trailing = $daMacro.tokens.length - 1 - $last;
 							$daMacro.tokens = $daMacro.tokens.slice($first, $last + 1);
 
@@ -6613,6 +6598,10 @@ var afterInlineComment = null
 							$tokenIndex = $macroStartTokenIndex - 1;
 
 							//
+
+							if ((T.Macros.macros[$name]!=null)) {
+								T.warning(`Macro '${$name}' redefined`, $nameToken);
+							};
 
 							T.Macros.macros[$name] = $daMacro;
 						};
@@ -6771,7 +6760,7 @@ var afterInlineComment = null
 						break;
 						case 'expand': {
 
-							let $insertTokens = JSON.parse(JSON.stringify($daMacro.tokens)) ;// deep copy; no SevenApp clone(), the compiler runs standalone
+							let $insertTokens = JSON.parse(JSON.stringify($daMacro.tokens));
 
 							let $insertArgsTokenIndex = -1 ;// -1: the loop pre-increments, and the body may start with an argument
 

@@ -3,52 +3,52 @@
 module Loops
 
 
-	<> `while`: Runs while condition is true
-	@countToThree: ->
+<> `while`: Runs while condition is true
+@countToThree: ->
+
+	#counter: 1
 	
-		#counter: 1
+	while #counter <= 3
+		alert(#counter)
+		#counter +: 1
+
+
+<> `loop`: Infinite loop with explicit break
+@processUntilDone: ->
+
+	#items: ['one', 'two', 'three']
+	#index: 1
+	
+	loop
+
+		if #index > #items.length
+			break
 		
-		while #counter <= 3
-			alert(#counter)
-			#counter +: 1
+		alert(#items[+#index])
+		#index +: 1
 
+
+<> `loop` with `skip` (skips the rest of the loop, equivalent to JS `continue`)
+@processEvenOnly: ->
+
+	#counter: 0
 	
-	<> `loop`: Infinite loop with explicit break
-	@processUntilDone: ->
-	
-		#items: ['one', 'two', 'three']
-		#index: 1
+	loop
+
+		#counter +: 1
 		
-		loop
+		if #counter bit& 1  <> Odd number
+			skip
 
-			if #index > #items.length
-				break
-			
-			alert(#items[+#index])
-			#index +: 1
-
-	
-	<> `loop` with `skip` (skips the rest of the loop, equivalent to JS `continue`)
-	@processEvenOnly: ->
-	
-		#counter: 0
+		if #counter > 6
+			break
 		
-		loop
+		alert("Even: <<#counter>>")
 
-			#counter +: 1
-			
-			if #counter bit& 1  <> Odd number
-				skip
 
-			if #counter > 6
-				break
-			
-			alert("Even: <<#counter>>")
+do @init: ->
 
+	@countToThree()
+	@processUntilDone()
+	@processEvenOnly()
 	
-	do @init: ->
-	
-		@countToThree()
-		@processUntilDone()
-		@processEvenOnly()
-		

@@ -3,93 +3,93 @@
 module Do
 
 
-	<> Simple `do` block: creates new scope without function overhead
-	@organizeLargeFunction: ->
+<> Simple `do` block: creates new scope without function overhead
+@organizeLargeFunction: ->
+
+	do <> Initialize UI
+		#message: 'Initializing UI...'
+		alert(#message)
 	
-		do <> Initialize UI
-			#message: 'Initializing UI...'
-			alert(#message)
-		
-		do <> Initialize Audio
-			#message: 'Initializing Audio...'
-			alert(#message)
-		
-		<> Both #message variables are isolated from each other
-
-
-	<> `do ->`: Immediately-invoked function expression (IIFE)
-	@complexInitialization: ->
+	do <> Initialize Audio
+		#message: 'Initializing Audio...'
+		alert(#message)
 	
-		#result: do ->
-			#temp: 42
-			#calculated: #temp * 2
-			<- #calculated
-		
-		alert("@complexInitialization result: <<#result>>")
+	<> Both #message variables are isolated from each other
 
 
-	<> `do (#var) ->`: Capture variables in closures
-	@captureInLoop: ->
+<> `do ->`: Immediately-invoked function expression (IIFE)
+@complexInitialization: ->
+
+	#result: do ->
+		#temp: 42
+		#calculated: #temp * 2
+		<- #calculated
 	
-		#counter: 0
-		
-		loop
-
-			if #counter >= 3
-				break
-			
-			#counter +: 1
-			
-			do (#counter) ->  <> Captures current value!
-				setTimeout(->
-					alert("Counter was: <<#counter>>")
-				, #counter * 1000)
+	alert("@complexInitialization result: <<#result>>")
 
 
-	<> Complex multi-statement blocks in contexts that can only take a single expression
-	@complexSwitch: (#type) ->
+<> `do (#var) ->`: Capture variables in closures
+@captureInLoop: ->
+
+	#counter: 0
 	
-		#result: switch #type
+	loop
 
-			when 'simple' then 'simple result'
+		if #counter >= 3
+			break
 		
-			when 'complex'
-
-				do ->
-
-					#string: ''
-					
-					each [1..3] as #num
-						#string +: #num
-					
-					<- #string
-			
-			else 'unknown'
+		#counter +: 1
 		
-		alert("@complexSwitch result: <<#result>>")
+		do (#counter) ->  <> Captures current value!
+			setTimeout(->
+				alert("Counter was: <<#counter>>")
+			, #counter * 1000)
 
 
-	<> `do ~>`: Background task (fire-and-forget async)
-	@startBackground: ->
+<> Complex multi-statement blocks in contexts that can only take a single expression
+@complexSwitch: (#type) ->
+
+	#result: switch #type
+
+		when 'simple' then 'simple result'
 	
-		do ~> <> Runs in background, doesn't block
-			~ @sleep(2)
-			alert('Background task completed!')
+		when 'complex'
+
+			do ->
+
+				#string: ''
+				
+				each [1..3] as #num
+					#string +: #num
+				
+				<- #string
 		
-		alert('This runs immediately!')
+		else 'unknown'
+	
+	alert("@complexSwitch result: <<#result>>")
 
 
-	do @init: ->
+<> `do ~>`: Background task (fire-and-forget async)
+@startBackground: ->
 
-		@organizeLargeFunction()
-		@complexInitialization()
-		@complexSwitch('complex')
-		@captureInLoop()
-		@startBackground()
+	do ~> <> Runs in background, doesn't block
+		~ @sleep(2)
+		alert('Background task completed!')
+	
+	alert('This runs immediately!')
 
 
-	@sleep: (#seconds) ~>
-		setTimeout(->
-			<~
-		, #seconds * 1000)
-		
+do @init: ->
+
+	@organizeLargeFunction()
+	@complexInitialization()
+	@complexSwitch('complex')
+	@captureInLoop()
+	@startBackground()
+
+
+@sleep: (#seconds) ~>
+	setTimeout(->
+		<~
+	, #seconds * 1000)
+	

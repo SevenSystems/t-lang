@@ -2,69 +2,69 @@
 
 module With
 
-	@config:
+@config:
 
-		theme: 'dark'
-		fontSize: 14
+	theme: 'dark'
+	fontSize: 14
 
-		nested:
-			enabled: yes
-			level: 3
+	nested:
+		enabled: yes
+		level: 3
 
+
+<> with blocks provide shorthand for property access
+@updateConfig: ->
+
+	with @config
+
+		.theme :: 'light'
+		.fontSize :: 16
+
+		alert("Theme is now <<.theme>>")
+
+
+<> with does NOT create a new block scope. This enables easy declaration of #variables depending on object property values.
+@checkScope: ->
+
+	with @config
+		#fontSize: .fontSize
+		.theme :: 'blue'
 	
-	<> with blocks provide shorthand for property access
-	@updateConfig: ->
-	
-		with @config
+	alert("Font size is: <<#fontSize>>") <> Works!
 
-			.theme :: 'light'
-			.fontSize :: 16
 
-			alert("Theme is now <<.theme>>")
+<> Nested with blocks
+@updateNested: ->
 
-	
-	<> with does NOT create a new block scope. This enables easy declaration of #variables depending on object property values.
-	@checkScope: ->
-	
-		with @config
-			#fontSize: .fontSize
-			.theme :: 'blue'
+	with @config
+
+		.theme :: 'dark'
 		
-		alert("Font size is: <<#fontSize>>") <> Works!
+		with .nested
+			.enabled :: no
+			.level :: 5
 
-	
-	<> Nested with blocks
-	@updateNested: ->
-	
-		with @config
 
-			.theme :: 'dark'
-			
-			with .nested
-				.enabled :: no
-				.level :: 5
+<> with works with expressions
+@safeUpdate: ->
 
-	
-	<> with works with expressions
-	@safeUpdate: ->
-	
-		with (@config ? {})
-			.theme :: 'blue'
+	with (@config ? {})
+		.theme :: 'blue'
 
-	
-	<> Use in conditions
-	@checkConfig: ->
-	
-		with @config
-			if .theme = 'blue' & .fontSize > 15
-				alert('Blue theme with large font')
 
-	
-	do @init: ->
+<> Use in conditions
+@checkConfig: ->
 
-		@updateConfig()
-		@checkScope()
-		@updateNested()
-		@safeUpdate()
-		@checkConfig()
-		
+	with @config
+		if .theme = 'blue' & .fontSize > 15
+			alert('Blue theme with large font')
+
+
+do @init: ->
+
+	@updateConfig()
+	@checkScope()
+	@updateNested()
+	@safeUpdate()
+	@checkConfig()
+	
